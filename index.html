@@ -160,7 +160,7 @@
 
 <script>
   // ===== CHANGE THESE =====
-  const EMAIL    = "alaa7haddad7@gmail.com"; // orders are sent here
+  const FORM_URL = "https://formspree.io/f/xaejyarj"; // orders are sent to your email through Formspree
   const DELIVERY = 600;                    // delivery fee (0 for free)
   const CURRENCY = "DA";
 
@@ -252,7 +252,7 @@
         <input name="wilaya" placeholder="Wilaya / City" required>
         <textarea name="address" placeholder="Full address" required></textarea>
         <div class="note">Items: ${fmt(subtotal())}<br>Delivery: ${fmt(DELIVERY)}<br><b>Total: ${fmt(subtotal()+DELIVERY)}</b> (pay on delivery)</div>
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <button class="btn block" id="send" type="submit">Place order</button>
         <button class="linkbtn" type="button" id="back">← Back to cart</button>
       </form>`;
@@ -272,38 +272,26 @@
   async function submitOrder(e){
     e.preventDefault();
     const f=new FormData(e.target), btn=$('send');
-    if(f.get('_honey')) return; // spam trap
+    if(f.get('_gotcha')) return; // spam trap
     const lines=cart.map(l=>`${products[l.i].n} | size ${l.size} | x${l.q} = ${products[l.i].p*l.q} ${CURRENCY}`).join('\n');
     const data={
-      _subject:'New VORTEX order', _template:'table', _captcha:'false',
+      _subject:'New VORTEX order',
       name:f.get('name'), phone:f.get('phone'), wilaya:f.get('wilaya'), address:f.get('address'),
       order:lines, items_total:subtotal()+' '+CURRENCY, delivery:DELIVERY+' '+CURRENCY, total:(subtotal()+DELIVERY)+' '+CURRENCY
     };
     btn.disabled=true; btn.textContent='Sending...';
-    let sent=false;
     try{
-      const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      sent=r.ok;
-    }catch(err){ sent=false; }
-    if(!sent){
-      // fallback: classic form post through a hidden iframe (not blocked by CORS)
-      try{ postViaIframe(data); sent=true; }catch(err){ sent=false; }
-    }
-    if(sent){ cart=[]; step='done'; update(); }
-    else{
+      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+      if(!r.ok){
+        let msg='Could not send. Please try again';
+        try{ const j=await r.json(); if(j.errors&&j.errors[0]&&j.errors[0].message) msg=j.errors[0].message; else if(j.error) msg=j.error; }catch(e){}
+        throw new Error(msg);
+      }
+      cart=[]; step='done'; update();
+    }catch(err){
       btn.disabled=false; btn.textContent='Place order';
-      toast('Could not send. Please try again');
+      toast(err&&err.message?err.message:'Could not send. Please try again');
     }
-  }
-
-  function postViaIframe(data){
-    const name='fs_frame_'+Date.now();
-    const fr=document.createElement('iframe'); fr.name=name; fr.style.display='none';
-    const fm=document.createElement('form'); fm.method='POST'; fm.action='https://formsubmit.co/'+EMAIL; fm.target=name; fm.style.display='none';
-    Object.keys(data).forEach(k=>{ const i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=data[k]; fm.appendChild(i); });
-    document.body.appendChild(fr); document.body.appendChild(fm);
-    fm.submit();
-    setTimeout(()=>{ fm.remove(); fr.remove(); },15000);
   }
 
   function openCart(){ if(step==='done') step='cart'; $('drawer').classList.add('open'); $('overlay').classList.add('open'); draw(); }
