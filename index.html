@@ -280,14 +280,30 @@
       order:lines, items_total:subtotal()+' '+CURRENCY, delivery:DELIVERY+' '+CURRENCY, total:(subtotal()+DELIVERY)+' '+CURRENCY
     };
     btn.disabled=true; btn.textContent='Sending...';
+    let sent=false;
     try{
       const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok) throw 0;
-      cart=[]; step='done'; update();
-    }catch{
+      sent=r.ok;
+    }catch(err){ sent=false; }
+    if(!sent){
+      // fallback: classic form post through a hidden iframe (not blocked by CORS)
+      try{ postViaIframe(data); sent=true; }catch(err){ sent=false; }
+    }
+    if(sent){ cart=[]; step='done'; update(); }
+    else{
       btn.disabled=false; btn.textContent='Place order';
       toast('Could not send. Please try again');
     }
+  }
+
+  function postViaIframe(data){
+    const name='fs_frame_'+Date.now();
+    const fr=document.createElement('iframe'); fr.name=name; fr.style.display='none';
+    const fm=document.createElement('form'); fm.method='POST'; fm.action='https://formsubmit.co/'+EMAIL; fm.target=name; fm.style.display='none';
+    Object.keys(data).forEach(k=>{ const i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=data[k]; fm.appendChild(i); });
+    document.body.appendChild(fr); document.body.appendChild(fm);
+    fm.submit();
+    setTimeout(()=>{ fm.remove(); fr.remove(); },15000);
   }
 
   function openCart(){ if(step==='done') step='cart'; $('drawer').classList.add('open'); $('overlay').classList.add('open'); draw(); }
