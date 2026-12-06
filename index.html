@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VORTEX | Streetwear</title>
+<meta name="description" content="VORTEX streetwear. Order online, pay on delivery.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#000;--panel:#0e0e0e;--line:#222;--ink:#fff;--muted:#8d8d8d;--blue:#2f6bff;--green:#1fd17a;--red:#ff3b3b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  .container{max-width:1100px;margin:0 auto;padding:0 16px}
+
+  header{position:sticky;top:0;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:'Unbounded',sans-serif;font-weight:900;font-size:20px;letter-spacing:2px}
+  nav{display:flex;align-items:center;gap:20px}
+  nav a{font-size:14px;color:var(--muted)}
+  nav a:hover{color:#fff}
+  @media(max-width:560px){nav a.lnk{display:none}}
+  .cart-btn{position:relative;background:#fff;color:#000;border:none;font-family:inherit;font-weight:700;font-size:14px;padding:7px 16px;border-radius:4px;cursor:pointer}
+  .cart-btn i{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;font-style:normal;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+
+  .hero{padding:90px 0 70px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(47,107,255,.18),transparent 30%,rgba(31,209,122,.12),transparent 60%,rgba(255,59,59,.15),transparent);animation:spin 18s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero>*{position:relative}
+  .tag{color:var(--muted);letter-spacing:4px;font-size:12px;text-transform:uppercase}
+  .hero h1{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(44px,13vw,120px);line-height:1.05;margin:14px 0 18px;letter-spacing:2px;text-shadow:3px 0 var(--red),-3px 0 var(--blue),0 3px var(--green);transform:skewX(-6deg)}
+  .hero p{color:#bdbdbd;max-width:460px;margin:0 auto 28px}
+  .btn{display:inline-block;background:#fff;color:#000;padding:14px 32px;border-radius:4px;font-weight:700;border:none;cursor:pointer;font-family:inherit;font-size:15px;letter-spacing:1px;text-transform:uppercase;transition:.2s}
+  .btn:hover{background:var(--blue);color:#fff}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.block{width:100%}
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:22px 0;border-block:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+  .strip b{display:block;color:#fff;font-size:14px}
+
+  section{padding:56px 0}
+  .title{margin-bottom:26px}
+  .title h2{font-family:'Unbounded',sans-serif;font-size:26px}
+  .title p{color:var(--muted)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .filters button{font-family:inherit;border:1px solid var(--line);background:transparent;color:#fff;padding:7px 18px;border-radius:4px;cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+  .filters button.active{background:#fff;color:#000}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+  .product{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.2s}
+  .product:hover{border-color:#444}
+  .img{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
+  .badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:2px 10px;border-radius:3px;text-transform:uppercase;letter-spacing:1px;color:#fff}
+  .info{padding:12px 14px 16px}
+  .info h3{font-size:15px;font-weight:700}
+  .cat{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .price{margin:6px 0 10px}
+  .price b{font-size:16px}
+  .price s{color:var(--muted);font-size:13px;margin-left:6px}
+  .sizes{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+  .sizes button{width:34px;height:30px;font-family:inherit;font-size:12px;background:transparent;border:1px solid #333;color:#fff;border-radius:3px;cursor:pointer}
+  .sizes button.sel{background:#fff;color:#000;border-color:#fff}
+  .add{width:100%;background:transparent;border:1px solid #fff;color:#fff;border-radius:4px;padding:8px;font-family:inherit;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:.2s}
+  .add:hover{background:#fff;color:#000}
+
+  .about{background:var(--panel);border-block:1px solid var(--line);text-align:center}
+  .about p{max-width:560px;margin:0 auto;color:#bdbdbd}
+
+  footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}
+
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:.25s;z-index:30}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;bottom:0;right:0;width:min(420px,100%);background:#0a0a0a;border-left:1px solid var(--line);transform:translateX(100%);transition:.3s;z-index:31;display:flex;flex-direction:column}
+  .drawer.open{transform:translateX(0)}
+  .d-head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+  .d-head h3{font-family:'Unbounded',sans-serif;font-size:16px}
+  .close{background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+  .d-body{flex:1;overflow:auto;padding:16px}
+  .item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .thumb{width:54px;height:54px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:26px}
+  .meta{flex:1;font-size:14px}
+  .meta small{color:var(--muted);display:block}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:50%;border:1px solid #333;background:transparent;color:#fff;cursor:pointer;font-size:16px}
+  .empty{text-align:center;color:var(--muted);padding:50px 0}
+  .d-foot{padding:16px;border-top:1px solid var(--line)}
+  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:12px}
+  form{display:grid;gap:10px}
+  input,textarea{font-family:inherit;font-size:16px;padding:12px 13px;border:1px solid #333;border-radius:4px;background:#000;color:#fff;width:100%}
+  input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+  textarea{min-height:70px;resize:vertical}
+  .note{font-size:13px;color:var(--muted)}
+  .note b{color:#fff}
+  .linkbtn{background:none;border:none;color:var(--muted);cursor:pointer;font-family:inherit;font-size:13px}
+  .ok{text-align:center;padding:50px 10px}
+  .ok .tick{font-size:54px;color:var(--green)}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:#fff;color:#000;padding:10px 22px;border-radius:4px;font-size:14px;font-weight:700;transition:.3s;z-index:40}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">VORTEX</a>
+    <nav>
+      <a class="lnk" href="#shop">Shop</a>
+      <a class="lnk" href="#about">About</a>
+      <button class="cart-btn" id="openCart">Cart <i id="count">0</i></button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <div class="tag">New drop / Winter 2026</div>
+    <h1>VORTEX</h1>
+    <p>Streetwear made to stand out. Limited pieces, bold cuts, delivered to your door.</p>
+    <a href="#shop" class="btn">Shop now</a>
+  </div>
+</div>
+
+<div class="container strip">
+  <div><b>Fast delivery</b>All over Algeria</div>
+  <div><b>Pay on delivery</b>No risk</div>
+  <div><b>Easy returns</b>Within 7 days</div>
+</div>
+
+<section id="shop">
+  <div class="container">
+    <div class="title"><h2>Shop</h2><p>Pick your size, add to cart, and check out in seconds.</p></div>
+    <div class="filters" id="filters">
+      <button class="active" data-cat="all">All</button>
+      <button data-cat="Tops">Tops</button>
+      <button data-cat="Bottoms">Bottoms</button>
+      <button data-cat="Outerwear">Outerwear</button>
+      <button data-cat="Sneakers">Sneakers</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="title"><h2>About</h2></div>
+    <p>VORTEX is a clothing brand built around movement and attitude. Every piece is designed to be worn hard and look sharp doing it.</p>
+  </div>
+</section>
+
+<footer>© 2026 VORTEX. All rights reserved.</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="d-head"><h3 id="dTitle">Your cart</h3><button class="close" id="closeCart">×</button></div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== CHANGE THESE =====
+  const EMAIL    = "alaa7haddad7@gmail.com"; // orders are sent here
+  const DELIVERY = 600;                    // delivery fee (0 for free)
+  const CURRENCY = "DA";
+
+  const products = [
+    {n:"Vortex Oversized Tee",  c:"Tops",      p:3200, o:null, e:"👕", bg:"linear-gradient(160deg,#111,#1b2a55)", b:"New", bc:"#2f6bff", s:["S","M","L","XL"]},
+    {n:"Twist Hoodie",          c:"Tops",      p:6500, o:7500, e:"🧥", bg:"linear-gradient(160deg,#111,#3a1212)", b:"Sale", bc:"#ff3b3b", s:["S","M","L","XL"]},
+    {n:"Cargo Pants",           c:"Bottoms",   p:5800, o:null, e:"👖", bg:"linear-gradient(160deg,#111,#10301f)", s:["S","M","L","XL"]},
+    {n:"Utility Shorts",        c:"Bottoms",   p:3500, o:4200, e:"🩳", bg:"linear-gradient(160deg,#111,#222)", b:"Sale", bc:"#ff3b3b", s:["S","M","L","XL"]},
+    {n:"Black Track Jacket",    c:"Outerwear", p:8200, o:null, e:"🧥", bg:"linear-gradient(160deg,#111,#1b2a55)", b:"New", bc:"#2f6bff", s:["S","M","L","XL"]},
+    {n:"Puffer Vest",           c:"Outerwear", p:7400, o:null, e:"🦺", bg:"linear-gradient(160deg,#111,#222)", s:["M","L","XL"]},
+    {n:"Vortex Runner",         c:"Sneakers",  p:9500, o:11000,e:"👟", bg:"linear-gradient(160deg,#111,#10301f)", b:"Sale", bc:"#ff3b3b", s:["40","41","42","43","44"]},
+    {n:"Court Low White",       c:"Sneakers",  p:8800, o:null, e:"👟", bg:"linear-gradient(160deg,#111,#2a2a2a)", s:["40","41","42","43","44"]}
+  ];
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('en-US') + ' ' + CURRENCY;
+  let cart = [];        // [{i,size,q}]
+  let step = 'cart';    // cart | form | done
+  const chosen = {};    // selected size per product
+
+  /* ---------- Products ---------- */
+  function render(cat){
+    $('grid').innerHTML = products.map((x,i)=>({x,i}))
+      .filter(({x}) => cat==='all' || x.c===cat)
+      .map(({x,i}) => {
+        const sel = chosen[i] || x.s[Math.min(1,x.s.length-1)];
+        return `
+        <div class="product">
+          <div class="img" style="background:${x.bg}">${x.b?`<span class="badge" style="background:${x.bc}">${x.b}</span>`:''}${x.e}</div>
+          <div class="info">
+            <h3>${x.n}</h3><div class="cat">${x.c}</div>
+            <div class="price"><b>${fmt(x.p)}</b>${x.o?`<s>${fmt(x.o)}</s>`:''}</div>
+            <div class="sizes">${x.s.map(z=>`<button data-i="${i}" data-z="${z}" class="${z===sel?'sel':''}">${z}</button>`).join('')}</div>
+            <button class="add" data-add="${i}">Add to cart</button>
+          </div>
+        </div>`;}).join('');
+  }
+  let currentCat='all'; render('all');
+
+  $('filters').addEventListener('click', e=>{
+    if(e.target.tagName!=='BUTTON') return;
+    document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+    e.target.classList.add('active'); currentCat=e.target.dataset.cat; render(currentCat);
+  });
+
+  $('grid').addEventListener('click', e=>{
+    const z=e.target.dataset.z, a=e.target.dataset.add;
+    if(z){ chosen[e.target.dataset.i]=z; render(currentCat); return; }
+    if(a!==undefined){
+      const x=products[a], size=chosen[a]||x.s[Math.min(1,x.s.length-1)];
+      const f=cart.find(l=>l.i==a&&l.size===size);
+      f?f.q++:cart.push({i:+a,size,q:1});
+      update(); toast('Added to cart');
+    }
+  });
+
+  /* ---------- Cart ---------- */
+  const count = () => cart.reduce((s,l)=>s+l.q,0);
+  const subtotal = () => cart.reduce((s,l)=>s+products[l.i].p*l.q,0);
+  function update(){ $('count').textContent=count(); if($('drawer').classList.contains('open')) draw(); }
+
+  function draw(){
+    const body=$('dBody'), foot=$('dFoot');
+    if(step==='done'){
+      $('dTitle').textContent='Order placed';
+      body.innerHTML=`<div class="ok"><div class="tick">✓</div><h3>Thank you!</h3><p class="note">We received your order and will call you shortly to confirm.</p></div>`;
+      foot.innerHTML=`<button class="btn block" id="again">Keep shopping</button>`;
+      $('again').onclick=()=>{step='cart';closeCart();}; return;
+    }
+    if(!cart.length){
+      $('dTitle').textContent='Your cart';
+      body.innerHTML=`<div class="empty">Your cart is empty</div>`; foot.innerHTML=''; return;
+    }
+    if(step==='cart'){
+      $('dTitle').textContent='Your cart';
+      body.innerHTML=cart.map((l,k)=>{const x=products[l.i];return `
+        <div class="item">
+          <div class="thumb" style="background:${x.bg}">${x.e}</div>
+          <div class="meta">${x.n}<small>Size ${l.size} · ${fmt(x.p)}</small></div>
+          <div class="qty"><button data-m="${k}">−</button><span>${l.q}</span><button data-p="${k}">+</button></div>
+        </div>`;}).join('');
+      foot.innerHTML=`<div class="total"><span>Subtotal</span><span>${fmt(subtotal())}</span></div><button class="btn block" id="next">Checkout</button>`;
+      $('next').onclick=()=>{step='form';draw();};
+    } else {
+      $('dTitle').textContent='Delivery details';
+      body.innerHTML=`<form id="orderForm">
+        <input name="name" placeholder="Full name" required>
+        <input name="phone" type="tel" placeholder="Phone number" required pattern="[0-9+ ]{9,15}">
+        <input name="wilaya" placeholder="Wilaya / City" required>
+        <textarea name="address" placeholder="Full address" required></textarea>
+        <div class="note">Items: ${fmt(subtotal())}<br>Delivery: ${fmt(DELIVERY)}<br><b>Total: ${fmt(subtotal()+DELIVERY)}</b> (pay on delivery)</div>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="btn block" id="send" type="submit">Place order</button>
+        <button class="linkbtn" type="button" id="back">← Back to cart</button>
+      </form>`;
+      foot.innerHTML='';
+      $('back').onclick=()=>{step='cart';draw();};
+      $('orderForm').onsubmit=submitOrder;
+    }
+  }
+
+  $('dBody').addEventListener('click', e=>{
+    const p=e.target.dataset.p, m=e.target.dataset.m;
+    if(p!==undefined) cart[p].q++;
+    if(m!==undefined){ cart[m].q--; if(cart[m].q<=0) cart.splice(m,1); }
+    if(p!==undefined||m!==undefined) update();
+  });
+
+  async function submitOrder(e){
+    e.preventDefault();
+    const f=new FormData(e.target), btn=$('send');
+    if(f.get('_honey')) return; // spam trap
+    const lines=cart.map(l=>`${products[l.i].n} | size ${l.size} | x${l.q} = ${products[l.i].p*l.q} ${CURRENCY}`).join('\n');
+    const data={
+      _subject:'New VORTEX order', _template:'table', _captcha:'false',
+      name:f.get('name'), phone:f.get('phone'), wilaya:f.get('wilaya'), address:f.get('address'),
+      order:lines, items_total:subtotal()+' '+CURRENCY, delivery:DELIVERY+' '+CURRENCY, total:(subtotal()+DELIVERY)+' '+CURRENCY
+    };
+    btn.disabled=true; btn.textContent='Sending...';
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+      if(!r.ok) throw 0;
+      cart=[]; step='done'; update();
+    }catch{
+      btn.disabled=false; btn.textContent='Place order';
+      toast('Could not send. Please try again');
+    }
+  }
+
+  function openCart(){ if(step==='done') step='cart'; $('drawer').classList.add('open'); $('overlay').classList.add('open'); draw(); }
+  function closeCart(){ $('drawer').classList.remove('open'); $('overlay').classList.remove('open'); }
+  $('openCart').onclick=openCart; $('closeCart').onclick=closeCart; $('overlay').onclick=closeCart;
+  function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1600); }
+</script>
+</body>
+</html>
